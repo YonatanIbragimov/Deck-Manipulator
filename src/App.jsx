@@ -16,6 +16,14 @@ export default function App(){
     const [pickedIndex, setPickedIndex] = useState(null); //index of picked card
     const [isShuffling, setIsShuffling] = useState(false); //shuffling state
 
+    const drawCard = () => {
+        if (deck.length === 0) return; //check if there are no cards left
+        const randomIndex = Math.floor(Math.random()*deck.length); //generate a random index from the deck
+        const [card] = deck.splice(randomIndex, 1); //remove the card from the deck
+        setDeck([...deck]) //update the deck
+        setSelected([...selected, card]); //add the card to the selected cards
+    }; //draw a card from the deck
+
     return (
         <div className="app">
             <h1>Welcome to Yoni's Deck Manipulator</h1>
