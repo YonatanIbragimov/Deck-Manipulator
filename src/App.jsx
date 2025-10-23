@@ -65,8 +65,21 @@ export default function App(){
     const reset = () => {
         setDeck(createDeck()); //reset the deck
         setSelected([]); //clear selected cards
-        setPickedIndex([]) //reset the picked index
+        setPickedIndex(null) //reset the picked index
     }; //reset the game and all states
+
+    const pickCard = (index) => {
+        if (pickedIndex === null){
+            setPickedIndex(index); //pick the card
+        } else if (pickedIndex === index) {
+            setPickedIndex(null);
+        } else {
+            const swapped = [...selected]; //swap the picked cards
+            [swapped[pickedIndex], swapped[index]] = [swapped[index], swapped[pickedIndex]]; //swap the cards
+            setSelected(swapped); //update selected cards
+            setPickedIndex(null); //reset the picked index
+        }
+    }; //pick or swap card
 
     return (
         <div className="app">
