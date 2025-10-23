@@ -62,6 +62,12 @@ export default function App(){
         setPickedIndex(null); //reset picked index
     }; //deal a number of cards
 
+    const reset = () => {
+        setDeck(createDeck()); //reset the deck
+        setSelected([]); //clear selected cards
+        setPickedIndex([]) //reset the picked index
+    }; //reset the game and all states
+
     return (
         <div className="app">
             <h1>Welcome to Yoni's Deck Manipulator</h1>
