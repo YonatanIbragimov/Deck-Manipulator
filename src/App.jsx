@@ -11,7 +11,10 @@ import Card from "./Card";
     }
 
 export default function App(){
-   
+    const [deck, setDeck] = useState(createDeck()); //initial deck of cards
+    const [selected, setSelected] = useState([]); //selected cards
+    const [pickedIndex, setPickedIndex] = useState(null); //index of picked card
+    const [isShuffling, setIsShuffling] = useState(false); //shuffling state
 
     return (
         <div className="app">
