@@ -24,6 +24,18 @@ export default function App(){
         setSelected([...selected, card]); //add the card to the selected cards
     }; //draw a card from the deck
 
+    const deal = (count) => {
+        const newDeck = createDeck(); //create a new deck
+        const dealt = []; //array to hold dealt cards
+        for (let i = 0; i < count; i++){
+            const randomIndex = Math.floor(Math.random()*newDeck.length); //get a random card index
+            dealt.push(newDeck.splice(randomIndex, 1) [0]); //remove the card from the newDeck and add it to the dealt cards.
+        }
+        setDeck(newDeck); //update the deck state
+        setSelected(dealt); //set the selected cards to the dealt cards 
+        setPickedIndex(null); //reset picked index
+    }; //deal a number of cards
+
     return (
         <div className="app">
             <h1>Welcome to Yoni's Deck Manipulator</h1>
