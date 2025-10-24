@@ -6,7 +6,7 @@ import Card from "./Card";
     const suits = ["♥", "♦", "♣", "♠"];
     const values = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 
-    function createsDeck() {
+    function createSimpleDeck() {
         return suits.flatMap(suit => values.map(value => ({suit, value}))); //create a new deck of cards by first mapping each suit in the suits array to each value in the values array. This creates 4 arrays, one for each suit, containing all 13 values per array. Then the flat portion of the flatMap() function takes the 4 separate arrays and puts them together into one array containing all 52 cards.
     }
 
@@ -74,12 +74,19 @@ export default function App(){
         } else if (pickedIndex === index) {
             setPickedIndex(null);
         } else {
-            const swapped = [...selected]; //swap the picked cards
+            const swapped = [...selected]; //swap the picked cards by copying the existing set of cards and making a new array in memory so that changes do not affect the main array of all the cards.
             [swapped[pickedIndex], swapped[index]] = [swapped[index], swapped[pickedIndex]]; //swap the cards
             setSelected(swapped); //update selected cards
             setPickedIndex(null); //reset the picked index
         }
     }; //pick or swap card
+
+    const toss = () => {
+        if (pickedIndex === null) return; //no card picked
+        const updated = selected.filter((_, index) => index !== pickedIndex); //remove the picked card
+        setSelected(updated); //update selected cards
+        setPickedIndex(null); //reset picked index
+    }; //toss the picked card
 
     return (
         <div className="app">
