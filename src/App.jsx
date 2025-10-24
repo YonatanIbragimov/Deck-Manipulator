@@ -118,7 +118,18 @@ export default function App(){
                 <button onClick={regroup}>Regroup</button>
             </div>
 
-            
+            <div className = {`cards ${isShuffling ? "shuffling" : ""}`}>
+                {selected.map((card, index) => (
+                    <Card
+                        key = {index}
+                        value = {card.value}
+                        suit = {card.suit}
+                        picked = {index === pickedIndex}
+                        onClick = {() => pickCard(index)}
+                        style={{ "--i": index }}
+                    />
+                ))}
+            </div>
         </div>
     );
 }
