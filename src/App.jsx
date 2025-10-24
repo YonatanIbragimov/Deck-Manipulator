@@ -97,6 +97,12 @@ export default function App(){
         }, 350); //simulate shuffling delay
     };
 
+    const wildCard = () => {
+        const suit = suits[Math.floor(Math.random() * suits.length)]; //random suit
+        const value = values[Math.floor(Math.random() * values.length)]; //random suit and value
+        setSelected([...selected, { suit, value}]); //add a wild card to selected cards
+    }; //make a wild card
+
     return (
         <div className="app">
             <h1>Welcome to Yoni's Deck Manipulator</h1>
