@@ -106,6 +106,19 @@ export default function App(){
     return (
         <div className="app">
             <h1>Welcome to Yoni's Deck Manipulator</h1>
+
+            <Deck remaining = {deck.length} onClick = {drawCard} />
+
+            <div className="controls">
+                <button onClick={() => deal(5)}>Deal 5</button>
+                <button onClick={() => deal(7)}>Deal 7</button>
+                <button onClick={reset}>Reset</button>
+                <button onClick={toss}>Toss</button>
+                <button onClick={wildCard}>Wildcard</button>
+                <button onClick={regroup}>Regroup</button>
+            </div>
+
+            
         </div>
     );
 }
