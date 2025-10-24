@@ -3,7 +3,7 @@ import Deck from "./Deck";
 import Card from "./Card";
 
  //Simple suits and values for the cards 'wont be here for long'
-    const suits = ["♥", "♦", "♣", "♠"];
+    const suits = ["♤", "♡", "♢", "♧"];
     const values = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 
     function createSimpleDeck() {
@@ -23,8 +23,8 @@ import Card from "./Card";
         ];
         
         return cards.map((symbol, index) => {
-            const suitIndex = Math.floor(index / 14);
-            const valueIndex = index % 14;
+            const suitIndex = Math.floor(index / 13);
+            const valueIndex = index % 13;
             const suitSymbols = ["♤", "♡", "♢", "♧"];
             const values = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
             

@@ -17,8 +17,7 @@ export default function Card({value, suit, symbol, picked, onClick, style}){
         style = {style}
     >
         {displayContent}
-        <div className = "value">{value}</div>
-        <div className = "value">{suit}</div>
+        
     </div>
     );
 }
