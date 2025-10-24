@@ -9,3 +9,15 @@ body {
   min-height: 100vh;
   margin: 0;
 }
+
+/* App Container */
+.app {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+  padding: 100px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  width: 90%;
+  max-width: 900px;
+}
