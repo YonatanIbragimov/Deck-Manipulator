@@ -190,50 +190,13 @@ h1 {
   opacity: 1;
   position: relative;
   margin: 0 -35px;
+  transform: none; /* Remove all rotations */
 }
 
-/* Create fan effect with rotation */
-.cards:not(.shuffling) .card:nth-child(1):not(.dealing) { 
-  transform: rotate(-15deg);
-  z-index: 1;
-}
-.cards:not(.shuffling) .card:nth-child(2):not(.dealing) { 
-  transform: rotate(-10deg);
-  z-index: 2;
-}
-.cards:not(.shuffling) .card:nth-child(3):not(.dealing) { 
-  transform: rotate(-5deg);
-  z-index: 3;
-}
-.cards:not(.shuffling) .card:nth-child(4):not(.dealing) { 
-  transform: rotate(-2deg);
-  z-index: 4;
-}
-.cards:not(.shuffling) .card:nth-child(5):not(.dealing) { 
-  transform: rotate(0deg);
-  z-index: 5;
-}
-.cards:not(.shuffling) .card:nth-child(6):not(.dealing) { 
-  transform: rotate(2deg);
-  z-index: 6;
-}
-.cards:not(.shuffling) .card:nth-child(7):not(.dealing) { 
-  transform: rotate(5deg);
-  z-index: 7;
-}
-.cards:not(.shuffling) .card:nth-child(8):not(.dealing) { 
-  transform: rotate(10deg);
-  z-index: 8;
-}
-.cards:not(.shuffling) .card:nth-child(9):not(.dealing) { 
-  transform: rotate(15deg);
-  z-index: 9;
-}
-
-/* For more cards, continue the pattern */
-.cards:not(.shuffling) .card:nth-child(n+10):not(.dealing) {
-  transform: rotate(20deg);
-  z-index: 10;
+/* All cards maintain horizontal orientation */
+.cards:not(.shuffling) .card:nth-child(n):not(.dealing) { 
+  transform: none;
+  z-index: calc(var(--i) + 1);
 }
 
 /* Picked Card - Lift it up and make it prominent */
@@ -256,36 +219,9 @@ h1 {
   z-index: 50 !important;
 }
 
-/* Maintain rotation on hover for non-picked cards */
-.cards:not(.shuffling) .card:nth-child(1):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(-15deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(2):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(-10deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(3):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(-5deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(4):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(-2deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(5):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(0deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(6):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(2deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(7):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(5deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(8):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(10deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(9):not(.dealing):hover:not(.picked) { 
-  transform: translateY(-20px) rotate(15deg) scale(1.1) !important;
-}
-.cards:not(.shuffling) .card:nth-child(n+10):not(.dealing):hover:not(.picked) {
-  transform: translateY(-20px) rotate(20deg) scale(1.1) !important;
+/* Maintain horizontal orientation on hover */
+.cards:not(.shuffling) .card:nth-child(n):not(.dealing):hover:not(.picked) { 
+  transform: translateY(-20px) scale(1.1) !important;
 }
 
 /* Shuffle Animation */
@@ -371,16 +307,9 @@ h1 {
     margin: 0 -25px;
   }
   
-  .cards:not(.shuffling) .card:nth-child(1):not(.dealing) { transform: rotate(-12deg); }
-  .cards:not(.shuffling) .card:nth-child(2):not(.dealing) { transform: rotate(-8deg); }
-  .cards:not(.shuffling) .card:nth-child(3):not(.dealing) { transform: rotate(-4deg); }
-  .cards:not(.shuffling) .card:nth-child(4):not(.dealing) { transform: rotate(-1deg); }
-  .cards:not(.shuffling) .card:nth-child(5):not(.dealing) { transform: rotate(0deg); }
-  .cards:not(.shuffling) .card:nth-child(6):not(.dealing) { transform: rotate(1deg); }
-  .cards:not(.shuffling) .card:nth-child(7):not(.dealing) { transform: rotate(4deg); }
-  .cards:not(.shuffling) .card:nth-child(8):not(.dealing) { transform: rotate(8deg); }
-  .cards:not(.shuffling) .card:nth-child(9):not(.dealing) { transform: rotate(12deg); }
-  .cards:not(.shuffling) .card:nth-child(n+10):not(.dealing) { transform: rotate(15deg); }
+  .cards:not(.shuffling) .card:nth-child(n):not(.dealing) { 
+    transform: none;
+  }
   
   /* Mobile deck */
   .deck {

@@ -6,22 +6,20 @@ import Card from "./Card";
     const suits = ["♤", "♡", "♢", "♧"];
     const values = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 
-    function createSimpleDeck() {
-        return suits.flatMap(suit => values.map(value => ({suit, value}))); //create a new deck of cards by first mapping each suit in the suits array to each value in the values array. This creates 4 arrays, one for each suit, containing all 13 values per array. Then the flat portion of the flatMap() function takes the 4 separate arrays and puts them together into one array containing all 52 cards.
-    }
-
     const createDeck = () => {
+
         const cards = [
-            // Spades (🂡 🂢 🂣 🂤 🂥 🂦 🂧 🂨 🂩 🂪 🂫 🂬 🂭 🂮)
-            "🂡", "🂢", "🂣", "🂤", "🂥", "🂦", "🂧", "🂨", "🂩", "🂪", "🂫", "🂬", "🂭",
-            // Hearts (🂱 🂲 🂳 🂴 🂵 🂶 🂷 🂸 🂹 🂺 🂻 🂼 🂽 🂾)
-            "🂱", "🂲", "🂳", "🂴", "🂵", "🂶", "🂷", "🂸", "🂹", "🂺", "🂻", "🂼", "🂽",
-            // Diamonds (🃁 🃂 🃃 🃄 🃅 🃆 🃇 🃈 🃉 🃊 🃋 🃌 🃍 🃎)
-            "🃁", "🃂", "🃃", "🃄", "🃅", "🃆", "🃇", "🃈", "🃉", "🃊", "🃋", "🃌", "🃍",
-            // Clubs (🃑 🃒 🃓 🃔 🃕 🃖 🃗 🃘 🃙 🃚 🃛 🃜 🃝 🃞)
-            "🃑", "🃒", "🃓", "🃔", "🃕", "🃖", "🃗", "🃘", "🃙", "🃚", "🃛", "🃜", "🃝",
+            // Spades (A, 2-10, J, Q, K) - 13 cards
+            "🂡", "🂢", "🂣", "🂤", "🂥", "🂦", "🂧", "🂨", "🂩", "🂪", "🂫", "🂭", "🂮",
+            // Hearts (A, 2-10, J, Q, K) - 13 cards
+            "🂱", "🂲", "🂳", "🂴", "🂵", "🂶", "🂷", "🂸", "🂹", "🂺", "🂻", "🂽", "🂾",
+            // Diamonds (A, 2-10, J, Q, K) - 13 cards
+            "🃁", "🃂", "🃃", "🃄", "🃅", "🃆", "🃇", "🃈", "🃉", "🃊", "🃋", "🃝", "🃎",
+            // Clubs (A, 2-10, J, Q, K) - 13 cards
+            "🃑", "🃒", "🃓", "🃔", "🃕", "🃖", "🃗", "🃘", "🃙", "🃚", "🃛", "🃝", "🃞",
         ];
-        
+
+    
         return cards.map((symbol, index) => {
             const suitIndex = Math.floor(index / 13);
             const valueIndex = index % 13;
@@ -55,7 +53,7 @@ export default function App(){
         const dealt = []; //array to hold dealt cards
         for (let i = 0; i < count; i++){
             const randomIndex = Math.floor(Math.random()*newDeck.length); //get a random card index
-            dealt.push(newDeck.splice(randomIndex, 1) [0]); //remove the card from the newDeck and add it to the dealt cards.
+            dealt.push(newDeck.splice(randomIndex, 1)[0]); //remove the card from the newDeck and add it to the dealt cards.
         }
         setDeck(newDeck); //update the deck state
         setSelected(dealt); //set the selected cards to the dealt cards 
