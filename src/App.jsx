@@ -98,7 +98,26 @@ export default function App(){
     const wildCard = () => {
         const suit = suits[Math.floor(Math.random() * suits.length)]; //random suit
         const value = values[Math.floor(Math.random() * values.length)]; //random suit and value
-        setSelected([...selected, { suit, value}]); //add a wild card to selected cards
+        // Create a mapping from suit/value to symbol for wildcard cards
+        const getSymbolForCard = (suit, value) => {
+            const suitOffset = suits.indexOf(suit) * 13;
+            const valueOffset = values.indexOf(value);
+            // Using the same card symbols array as in createDeck
+            const cards = [
+                // Spades (A, 2-10, J, Q, K) - 13 cards
+                "🂡", "🂢", "🂣", "🂤", "🂥", "🂦", "🂧", "🂨", "🂩", "🂪", "🂫", "🂭", "🂮",
+                // Hearts (A, 2-10, J, Q, K) - 13 cards
+                "🂱", "🂲", "🂳", "🂴", "🂵", "🂶", "🂷", "🂸", "🂹", "🂺", "🂻", "🂽", "🂾",
+                // Diamonds (A, 2-10, J, Q, K) - 13 cards
+                "🃁", "🃂", "🃃", "🃄", "🃅", "🃆", "🃇", "🃈", "🃉", "🃊", "🃋", "🃝", "🃎",
+                // Clubs (A, 2-10, J, Q, K) - 13 cards
+                "🃑", "🃒", "🃓", "🃔", "🃕", "🃖", "🃗", "🃘", "🃙", "🃚", "🃛", "🃝", "🃞",
+            ];
+            return cards[suitOffset + valueOffset];
+        };
+        
+        const symbol = getSymbolForCard(suit, value);
+        setSelected([...selected, { suit, value, symbol}]); //add a wild card to selected cards
     }; //make a wild card
 
     return (
