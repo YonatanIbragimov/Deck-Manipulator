@@ -88,6 +88,15 @@ export default function App(){
         setPickedIndex(null); //reset picked index
     }; //toss the picked card
 
+    const regroup = () => {
+        setIsShuffling(true); //start shuffling
+        setTimeout(() => {
+            const shuffled = [...selected].sort(() => Math.random() - 0.5); //shuffle the selected cards
+            setSelected(shuffled); //update the selected cards
+            setIsShuffling(false); //end shuffling
+        }, 350); //simulate shuffling delay
+    };
+
     return (
         <div className="app">
             <h1>Welcome to Yoni's Deck Manipulator</h1>

@@ -1,7 +1,7 @@
 import React from "react";
 
 export default function Card({value, suit, picked, onClick, style}){
-    const isRed = suit === "♥" || suit === "♦";
+    const isRed = suit === "♡" || suit === "♢";
 
     return (
     <div
